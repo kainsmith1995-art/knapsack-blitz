@@ -87,8 +87,8 @@ def solve_case(items, capacity):
 
 
 def main():
-    input_dir = "/input"
-    output_dir = "/output"
+    input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     input_name = next(name for name in os.listdir(input_dir) if name.endswith(".in"))
     with open(os.path.join(input_dir, input_name), "rb") as source:
         tokens = source.read().split()
